@@ -1,5 +1,5 @@
 # OMP project workflow
 
-The instructions in this file apply regardless of which project batch launcher starts OMP. The main OMP session accepts the request and acts as orchestrator. Give all repository research, file changes, and shell commands to the sole project subagent, worker, which is pinned to the local Strata Qwen model. Use only worker for delegation.
+For engineer.bat, scientist.bat, and student.bat, the main OMP session may act as an orchestrator and assign repository work to the project worker, which uses the local Strata Qwen model. Give it focused assignments and review its changes. The worker must not spawn child agents.
 
-Give worker a focused assignment with the relevant paths, constraints, and expected result. Wait for its blocking response, review changed files and verification evidence, and send focused follow-up work to worker when needed. Worker has no child agents.
+When started with worker.bat, the main OMP session is already running the local Qwen model. Do the requested repository work directly in that session. Do not delegate or spawn subagents; worker.bat omits the task tool.
