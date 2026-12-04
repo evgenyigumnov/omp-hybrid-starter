@@ -1,0 +1,96 @@
+ask:
+  enabled: false
+
+modelRoles:
+  default: strata130k/qwen4-35b-a3b-130k:high
+
+# Launch with `omp --preset engineer` or `omp --preset scientist`.
+# The worker agent remains pinned to the local Qwen model in its frontmatter.
+modelPresets:
+  engineer:
+    modelRoles:
+      default: openai-codex/gpt-6.1-terra:medium
+    defaultThinkingLevel: medium
+  scientist:
+    modelRoles:
+      default: openai-codex/gpt-6.2-sol:medium
+    defaultThinkingLevel: medium
+
+symbolPreset: unicode
+composer:
+  shape: band
+theme:
+  dark: titanium
+update:
+  auto: false
+setupVersion: 3
+
+disabledProviders:
+  - ollama
+  - claude
+  - codex
+  - gemini
+  - github
+  - opencode
+  - cursor
+  - agents
+  - agents-md
+
+includeWorkspaceTree: false
+includeModelInPrompt: false
+
+memory:
+  backend: off
+
+autolearn:
+  enabled: false
+  autoContinue: false
+
+advisor:
+  enabled: false
+
+tools:
+  commands: true
+  commandDocs: catalog
+  intentTracing: false
+
+out:
+  enabled: false
+
+async:
+  enabled: false
+  widgets: false
+
+compaction:
+  enabled: true
+  reserveTokens: 32768
+  keepRecentTokens: 12288
+  summaryMaxTokens: 4096
+  thresholdTokens: 95000
+  thresholdPercent: -1
+  methodOrder: [soft]
+  asyncEnabled: false
+  midTurnEnabled: true
+  autoContinue: true
+  idleEnabled: false
+
+providers:
+  maxInFlightRequests:
+    strata130k: 1
+
+defaultThinkingLevel: max
+
+task:
+  disabledAgents:
+    - scout
+    - sonic
+    - task
+    - security-reviewer
+    - reviewer
+  maxRecursionDepth: 1
+  maxConcurrency: 1
+  batch: false
+  speculativeLaunch: false
+
+todo:
+  enabled: false

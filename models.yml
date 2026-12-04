@@ -1,0 +1,20 @@
+providers:
+  strata130k:
+    baseUrl: http://10.8.0.10:80/v1
+    api: openai-completions
+    auth: none
+    compat:
+      supportsDeveloperRole: false
+      supportsReasoningEffort: false
+    models:
+      - id: qwen4-35b-a3b-130k
+        name: Qwen4-35B-A3B (Strata 130k)
+        reasoning: true
+        input: [text, image]
+        contextWindow: 131072
+        maxTokens: 32768
+        cost:
+          input: 0
+          output: 0
+          cacheRead: 0
+          cacheWrite: 0
