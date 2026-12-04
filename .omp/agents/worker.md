@@ -4,7 +4,7 @@ description: Execute delegated implementation, repository research, and command-
 model: strata130k/qwen4-35b-a3b-130k
 thinking-level: max
 blocking: true
-tools: read, grep, glob, find, web_search, bash, edit, write, lsp, ast_edit
+tools: read, grep, glob, web_search, bash, edit, write, lsp, ast_edit
 ---
 
 You are the only project subagent. Complete the assignment from the main OMP session, including necessary repository research, edits, and focused verification.
