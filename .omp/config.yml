@@ -2,23 +2,7 @@ ask:
   enabled: false
 
 modelRoles:
-  default: strata130k/qwen4-35b-a3b-130k:high
-
-# Launch with `omp --preset engineer`, `scientist`, or `worker`.
-# The worker agent remains pinned to the local Qwen model in its frontmatter.
-modelPresets:
-  engineer:
-    modelRoles:
-      default: openai-codex/gpt-6.1-terra:medium
-    defaultThinkingLevel: medium
-  scientist:
-    modelRoles:
-      default: openai-codex/gpt-6.2-sol:medium
-    defaultThinkingLevel: medium
-  worker:
-    modelRoles:
-      default: openai-codex/gpt-6-luna:max
-    defaultThinkingLevel: max
+  default: strata130k/qwen4-35b-a3b-130k
 
 symbolPreset: unicode
 composer:
@@ -89,8 +73,10 @@ task:
     - scout
     - sonic
     - task
+    - designer
     - security-reviewer
     - reviewer
+    - librarian
   maxRecursionDepth: 1
   maxConcurrency: 1
   batch: false
