@@ -49,12 +49,19 @@ async:
   enabled: false
   widgets: false
 
+providers:
+  maxInFlightRequests:
+    strata130k: 1
+
+defaultThinkingLevel: max
+
+
 compaction:
   enabled: true
   reserveTokens: 32768
   keepRecentTokens: 12288
   summaryMaxTokens: 4096
-  thresholdTokens: 95000
+  thresholdTokens: 400000
   thresholdPercent: -1
   methodOrder: [soft]
   asyncEnabled: false
@@ -62,13 +69,10 @@ compaction:
   autoContinue: true
   idleEnabled: false
 
-providers:
-  maxInFlightRequests:
-    strata130k: 1
-
-defaultThinkingLevel: max
 
 task:
+  agentCompactionThresholdOverrides:
+    worker: 95000
   eager: always
   disabledAgents:
     - scout
