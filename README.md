@@ -1,37 +1,19 @@
 # omp-hybrid-starter
 
-Шаблон OMP с локальной Qwen на GPU. `worker.bat` запускает Qwen как основную модель и выполняет задачи напрямую, без субагентов. `engineer.bat`, `scientist.bat` и `student.bat` запускают облачные модели; при запросах на изменение файлов они обязаны поручать реализацию проектному субагенту `worker`.
+A hybrid OMP setup with cloud profiles and a local Qwen worker.
 
-## Запуск
+## Setup
 
-Запускайте нужный BAT-файл из любой папки: каждый сначала переходит в корень проекта.
+1. Install OMP. For cloud profiles, sign in with `omp login openai-codex`.
+2. Check the Qwen endpoint in `models.yml` and run `setup.bat` once.
 
-- engineer.bat запускает GPT-6.1 Terra с уровнем medium.
-- scientist.bat запускает GPT-6.2 Sol с уровнем medium.
-- student.bat запускает GPT-6 Luna с уровнем max.
-- worker.bat запускает локальную Qwen с уровнем max, без инструмента делегирования.
+## Run
 
-Для всех запусков действуют правила из .omp/AGENTS.md. В engineer.bat, scientist.bat и student.bat доступен один проектный агент — worker из .omp/agents/worker.md. Он использует модель strata130k/qwen4-35b-a3b-130k и не создает дочерних агентов. В worker.bat Qwen работает в основном сеансе, а инструмент task отключен. Файлы скиллов в шаблоне не используются.
+Run a batch file from the repository:
 
-## Подготовка
+- `engineer.bat` — engineering tasks (head: `openai-codex/gpt-6.1-terra`; worker for implementation: `strata130k/qwen4-35b-a3b-130k`).
+- `scientist.bat` — research tasks (head: `openai-codex/gpt-6.2-sol`; worker for implementation: `strata130k/qwen4-35b-a3b-130k`).
+- `junior.bat` — learning tasks (head: `openai-codex/gpt-6-luna`; worker for implementation: `strata130k/qwen4-35b-a3b-130k`).
+- `solo.bat` — tasks handled directly by local Qwen (head: `strata130k/qwen4-35b-a3b-130k`; no delegated worker).
 
-1. Установите OMP и войдите в OpenAI Codex, если будете запускать engineer.bat или student.bat:
-
-       omp login openai-codex
-
-2. Убедитесь, что сервер Qwen доступен по адресу http://10.8.0.10:80/v1. Если у GPU-сервера другой адрес, измените baseUrl в models.yml.
-3. Установите пользовательскую конфигурацию Strata:
-
-       .\setup.bat
-
-   Скрипт устанавливает provider в %USERPROFILE%\.omp\agent\models.yml и не перезаписывает существующий файл без явного параметра -ReplaceModelsFile. Чтобы сохранить другие providers, объедините запись strata130k вручную. При замене существующий файл сохраняется с суффиксом .bak.
-4. Проверьте обнаружение модели:
-
-       omp models strata130k
-
-## Конфигурация
-
-- .omp/config.yml задает Qwen как модель по умолчанию, отключает часть встроенных агентов OMP, устанавливает `task.eager: always` для усиленного напоминания о делегировании и ограничивает его одним уровнем и одним параллельным исполнителем.
-- .omp/AGENTS.md требует, чтобы облачные BAT-файлы передавали реализацию запросов на изменение файлов проектному worker; worker.bat выполняет работу напрямую на Qwen.
-- .omp/agents/worker.md — единственный проектный агент, закрепленный за локальной Qwen.
-- models.yml содержит описание Strata endpoint, а setup.bat копирует его в пользовательскую конфигурацию OMP.
+Cloud profiles follow `AGENTS.md` and delegate implementation work to the project worker named `worker`. `solo.bat` runs that local Qwen model in the main session.
